@@ -9,7 +9,7 @@
 [![Version](https://img.shields.io/badge/version-v2.3.0.0-blueviolet?style=for-the-badge)]()
 [![Python](https://img.shields.io/badge/python-3.14+-3776AB?style=for-the-badge&logo=python&logoColor=white)]()
 [![pygame--ce](https://img.shields.io/badge/pygame--ce-2.5.7+-green?style=for-the-badge)]()
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=for-the-badge&logo=windows)]()
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-0078D6?style=for-the-badge&logo=linux)]()
 [![License](https://img.shields.io/badge/license-MIT-yellow?style=for-the-badge)]()
 [![GitHub](https://img.shields.io/badge/GitHub-big--alloy--merge-181717?style=for-the-badge&logo=github)](https://github.com/wanchengyang2010/big-alloy-merge)
 
@@ -242,6 +242,37 @@
 1. 下载 `Big_Alloy_Merge.exe`(独立可执行,约 157 MB)
 2. 双击即可运行,无需安装
 
+### 🐧 Linux 用户
+
+**方式一: AppImage (推荐,无需安装)**
+
+1. 从 Releases 下载 `Big_Alloy_Merge-*.AppImage`
+2. `chmod +x Big_Alloy_Merge-*.AppImage`
+3. `./Big_Alloy_Merge-*.AppImage`
+
+**方式二:.deb 包 (Debian/Ubuntu)**
+
+```bash
+# 安装
+sudo dpkg -i big-alloy-merge_*.deb
+# 运行
+big-alloy-merge
+```
+
+**方式三:直接运行 (Python)**
+
+```bash
+# 1. 克隆仓库
+git clone https://github.com/wanchengyang2010/big-alloy-merge.git
+cd big-alloy-merge
+
+# 2. 安装依赖
+pip install pygame-ce
+
+# 3. 运行
+python main.py
+```
+
 ### 💻 开发者 / Python 环境
 
 ```bash
@@ -258,9 +289,11 @@ python main.py
 
 **要求:**
 
-- Python 3.14+
+- Python 3.10+ (Linux / macOS)
+- Python 3.14+ (Windows)
 - pygame-ce 2.5.7+
-- Windows 10/11(触屏可用)
+- Linux: 需要安装中文字体 (fonts-noto-cjk 或 fonts-wqy-zenhei)
+- Linux: 建议安装 emoji 字体 (fonts-noto-color-emoji)
 - 约 200 MB 可用磁盘空间(含资源)
 
 ---
@@ -308,12 +341,24 @@ makensis installer.nsi
 - ✅ 可选:安装时输入调试密码 `3919` 预授权开发者工具
 - ✅ 干净卸载,可选择保留用户数据
 
+### Linux 构建
+
+```bash
+# .deb 包 (Debian/Ubuntu)
+./build-deb.sh
+
+# AppImage (所有 Linux 发行版)
+./build-appimage.sh
+```
+
 ### 发布产物
 
 | 文件 | 说明 |
 |------|------|
-| `Big_Alloy_Merge.exe` | 绿色免安装版(单文件) |
-| `Big_Alloy_Merge_Setup.exe` | NSIS 安装包(含资源+源码) |
+| `Big_Alloy_Merge.exe` | Windows 绿色免安装版(单文件) |
+| `Big_Alloy_Merge_Setup.exe` | Windows NSIS 安装包(含资源+源码) |
+| `big-alloy-merge_*.deb` | Linux Debian/Ubuntu 安装包 |
+| `Big_Alloy_Merge-*.AppImage` | Linux AppImage (所有发行版通用) |
 | `Big_Alloy_Merge_Source.zip` | 纯 Python 源码 |
 
 ### 版本号规则

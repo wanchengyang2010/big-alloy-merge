@@ -132,14 +132,28 @@ class Renderer:
     # ---- Font ----
 
     def _init_font(self):
-        """Load CJK + Emoji fonts for mixed rendering."""
-        # CJK candidates
+        """Load CJK + Emoji fonts for mixed rendering. Cross-platform."""
+        # CJK candidates (Windows → Linux → bundled)
         cjk_candidates = [
-            resource_path("msyh.ttc"),
-            resource_path("simhei.ttf"),
+            # Windows
             "C:/Windows/Fonts/msyh.ttc",
             "C:/Windows/Fonts/simhei.ttf",
             "C:/Windows/Fonts/simsun.ttc",
+            # Linux — Noto (Arch: /usr/share/fonts/noto-cjk/, Debian: /usr/share/fonts/truetype/noto/)
+            "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/noto-cjk/NotoSansCJK-Medium.ttc",
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/noto/NotoSansCJK-Regular.ttc",
+            # Linux — WenQuanYi
+            "/usr/share/fonts/wenquanyi/wqy-zenhei/wqy-zenhei.ttc",
+            "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+            "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+            # Linux — fallback
+            "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+            # bundled
+            resource_path("msyh.ttc"),
+            resource_path("simhei.ttf"),
         ]
         self._font_path = None
         for path in cjk_candidates:
@@ -151,10 +165,14 @@ class Renderer:
                 except Exception:
                     continue
 
-        # Emoji candidates
+        # Emoji candidates (Windows → Linux)
         emoji_candidates = [
-            resource_path("emoji.ttf"),
             "C:/Windows/Fonts/seguiemj.ttf",
+            "/usr/share/fonts/noto/NotoColorEmoji.ttf",
+            "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
+            "/usr/share/fonts/truetype/noto/NotoEmoji-Regular.ttf",
+            "/usr/share/fonts/twemoji/twemoji.ttf",
+            resource_path("emoji.ttf"),
         ]
         self._emoji_font_path = None
         for path in emoji_candidates:

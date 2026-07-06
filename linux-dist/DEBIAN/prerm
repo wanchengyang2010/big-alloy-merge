@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+
+rm -f /usr/bin/big-alloy-merge
+
+exit 0

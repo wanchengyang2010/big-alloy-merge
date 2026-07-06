@@ -1,0 +1,13 @@
+Package: big-alloy-merge
+Version: 2.3.0.0
+Section: games
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.10), python3-pygame-ce (>= 2.5.7), python3-pygame, fonts-noto-cjk | fonts-wqy-zenhei | fonts-wqy-microhei, fonts-noto-color-emoji
+Recommends: fonts-noto-cjk, fonts-noto-color-emoji
+Maintainer: Trash Panda Q Opal
+Homepage: https://github.com/wanchengyang2010/big-alloy-merge
+Description: 合成大YK / Big Alloy Merge — Suika-style physics merge game
+ 17 tiers of items. Drop same items → merge into next tier.
+ Only first 6 tiers spawn randomly. Stack past red line → game over.
+ Resizable window — content scales proportionally.
