@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Big Alloy Merge
+Name[zh]=合成大YK
+Comment=Suika-style physics merge game
+Comment[zh]=Suika 风格的物理合成小游戏
+Exec=big-alloy-merge
+Icon=big-alloy-merge
+Terminal=false
+Type=Application
+Categories=Game;Simulation;
+StartupNotify=true

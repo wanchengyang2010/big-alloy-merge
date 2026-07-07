@@ -18,31 +18,45 @@ def _get_exe_dir() -> str:
 
 
 def resource_path(relative_path: str) -> str:
-    """Get absolute path to resource.
+    """Get absolute path to resource (cross-platform).
 
-    v2.2.0.2: 优先查找外部数据文件夹 合成大YK_Data/（EXE 同目录），
-    找不到再回退 _MEIPASS 或脚本目录。
+    Search order:
+      1) 外部数据文件夹 合成大YK_Data/（EXE/脚本同目录）
+      2) Linux 系统安装目录 /usr/share/big-alloy-merge/
+      3) PyInstaller _MEIPASS (frozen)
+      4) 脚本所在目录
     """
-    # 1) 外部数据文件夹（EXE 旁边）
+    # 1) 外部数据文件夹（EXE/脚本旁边）
     external = os.path.join(_get_exe_dir(), _DATA_DIR_NAME, relative_path)
     if os.path.exists(external):
         return external
 
-    # 2) PyInstaller _MEIPASS 或 脚本目录
+    # 2) Linux 系统安装路径（.deb 安装）
+    if sys.platform != "win32":
+        sys_path = os.path.join("/usr/share/big-alloy-merge", relative_path)
+        if os.path.exists(sys_path):
+            return sys_path
+
+    # 3) PyInstaller _MEIPASS
     if getattr(sys, 'frozen', False):
-        base = sys._MEIPASS
-    else:
-        base = os.path.dirname(os.path.abspath(__file__))
-    return os.path.join(base, relative_path)
+        return os.path.join(sys._MEIPASS, relative_path)
+
+    # 4) 脚本所在目录
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), relative_path)
 
 
 def get_user_data_dir() -> str:
-    """v2.3.0.0: 返回用户数据目录（%APPDATA%/Trash Panda Q Opal/Big Alloy Merge）。
+    """返回用户数据目录（跨平台）。
+    - Windows: %APPDATA%/Trash Panda Q Opal/Big Alloy Merge
+    - Linux:   ~/.local/share/TrashPandaQOpal/BigAlloyMerge
     确保目录存在，用于存放所有可写文件（存档、配置、最高分等）。
-    这样安装到 Program Files 后不需要管理员权限。
     """
-    appdata = os.environ.get("APPDATA", os.path.expanduser("~"))
-    path = os.path.join(appdata, "Trash Panda Q Opal", "Big Alloy Merge")
+    if sys.platform == "win32":
+        base = os.environ.get("APPDATA", os.path.expanduser("~"))
+        path = os.path.join(base, "Trash Panda Q Opal", "Big Alloy Merge")
+    else:
+        xdg = os.environ.get("XDG_DATA_HOME", os.path.join(os.path.expanduser("~"), ".local", "share"))
+        path = os.path.join(xdg, "TrashPandaQOpal", "BigAlloyMerge")
     os.makedirs(path, exist_ok=True)
     return path
 

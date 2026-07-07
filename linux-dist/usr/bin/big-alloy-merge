@@ -1,0 +1,3 @@
+#!/bin/sh
+# Wrapper script for Big Alloy Merge (Linux)
+exec python3 /usr/share/big-alloy-merge/main.py "$@"

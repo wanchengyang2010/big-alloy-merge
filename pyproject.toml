@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "big-alloy-merge"
+version = "2.3.0.0"
+description = "合成大YK — Big Alloy Merge — Suika-style physics merge game"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Trash Panda Q Opal"},
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pygame-ce>=2.5.7",
+]
+
+[project.scripts]
+big-alloy-merge = "main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["*"]
+
+[tool.setuptools.package-data]
+"*" = [
+    "assets/**",
+    "music/**",
+    "pictures/**",
+    "elements.txt",
+    "Messages.txt",
+    "theme.ico",
+    "icon.png",
+]

@@ -21,3 +21,10 @@ Thumbs.db
 # High score (auto-generated at runtime)
 highscore.txt
 CLAUDE.md
+
+# Linux packaging build artifacts
+*.deb
+*.AppImage
+*.AppDir/
+linux-dist/usr/share/big-alloy-merge/
+linux-dist/DEBIAN/*.swp
